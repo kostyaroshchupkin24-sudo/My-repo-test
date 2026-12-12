@@ -1,0 +1,34 @@
+name = "elevenlabs-caller-mcp"
+main = "src/index.ts"
+compatibility_date = "2025-09-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Сторож: каждую минуту обрывает слишком длинные звонки и обновляет статусы.
+[triggers]
+crons = ["* * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "caller_db"
+database_id = "00000000-0000-0000-0000-000000000000"   # вывод `npx wrangler d1 create caller_db`
+migrations_dir = "migrations"
+
+# Несекретные настройки. Секреты задаются командой `wrangler secret put` (см. README).
+[vars]
+OWNER_NAME = "Константин"
+OWNER_NAME_RO = "Constantin"
+OWNER_NAME_EN = "Konstantin"
+TELEPHONY = "twilio"                 # twilio | sip
+ELEVENLABS_AGENT_ID = ""             # agent_...
+ELEVENLABS_PHONE_NUMBER_ID = ""      # phnum_... (номер, импортированный в ElevenLabs)
+ALLOWED_COUNTRIES = "MD,RO"          # белый список ISO-кодов стран
+MAX_CALL_SECONDS = "300"             # 5 минут
+DAILY_BUDGET_USD = "10"
+MAX_CALLS_PER_DAY = "10"
+MAX_CALLS_PER_NUMBER_PER_DAY = "2"
+PREPARED_TTL_MINUTES = "30"
+CALL_HOURS = "9-20"                  # местное время собеседника; пусто = без ограничения
+ELEVENLABS_RATE_PER_MIN = "0.08"
+LLM_RATE_PER_MIN = "0.02"
+ENABLE_LANGUAGE_OVERRIDE = "true"    # включите override языка в настройках агента
+TIMEZONE = "Europe/Chisinau"         # граница «дня» для бюджета
